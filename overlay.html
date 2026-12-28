@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>PixelPaw Live</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style>
+<canvas></canvas><script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+let last='';
+async function update(){
+ const start=performance.now();
+ let delay=1000/30;
+ try{
+  const response=await fetch('/frame',{headers:{'X-PixelPaw':'1','X-Last-Frame':last},cache:'no-store'});
+  if(response.status===200){
+   const pixels=new Uint8ClampedArray(await response.arrayBuffer());
+   const side=Math.sqrt(pixels.length/4);
+   if(![280,360,480].includes(side))throw Error('Invalid frame');
+   if(canvas.width!==side||canvas.height!==side)canvas.width=canvas.height=side;
+   ctx.putImageData(new ImageData(pixels,side,side),0,0);last=response.headers.get("X-Frame")||"";
+  }else if(response.status!==204)throw Error('Offline');
+ }catch(e){last="";ctx.clearRect(0,0,canvas.width,canvas.height);delay=1000}
+ setTimeout(update,Math.max(1,delay-(performance.now()-start)));
+}
+update();
+</script></html>
