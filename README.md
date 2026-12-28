@@ -4,7 +4,7 @@ Windows 64 位像素桌宠。把自己的 Minecraft Java 版皮肤拖到小人�
 
 ## 开始使用
 
-1. 下载 [V15 Windows 压缩包](https://github.com/Nwine517/PixelPaw/releases/download/v15/Paw15.zip)，解压到可写文件夹，运行 PixelPaw.exe。程序没有数字签名，Windows 可能提示未知发布者。
+1. 下载 [V15 Windows 压缩包](https://github.com/Nwine517/PixelPaw/raw/refs/heads/main/Paw15.zip)，解压到可写文件夹，运行 PixelPaw.exe。程序没有数字签名，Windows 可能提示未知发布者。
 2. 拖入 64×64 PNG 皮肤，支持双层皮肤。右键调整朝向、键鼠配色、帧率和摸鱼时间。
 3. 锁定后鼠标可穿透，在小锁上双击右键解锁。
 
